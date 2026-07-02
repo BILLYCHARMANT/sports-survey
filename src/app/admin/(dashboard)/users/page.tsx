@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { UserForm } from "@/components/admin/UserForm";
+import { UserRowActions } from "@/components/admin/UserRowActions";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +31,7 @@ export default async function UsersPage() {
               <th className="px-6 py-4">Email</th>
               <th className="px-6 py-4">Role</th>
               <th className="px-6 py-4">Created</th>
+              <th className="px-6 py-4">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -52,6 +54,17 @@ export default async function UsersPage() {
                 </td>
                 <td className="px-6 py-4">
                   {user.createdAt.toLocaleDateString()}
+                </td>
+                <td className="px-6 py-4">
+                  <UserRowActions
+                    user={{
+                      id: user.id,
+                      name: user.name,
+                      email: user.email,
+                      role: user.role,
+                      createdAt: user.createdAt.toISOString(),
+                    }}
+                  />
                 </td>
               </tr>
             ))}

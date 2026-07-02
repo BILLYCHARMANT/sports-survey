@@ -76,7 +76,7 @@ function isAnswerValue(value: unknown): boolean {
   return false;
 }
 
-function isSubmissionAnswers(value: unknown): value is SubmissionAnswers {
+export function isSubmissionAnswers(value: unknown): value is SubmissionAnswers {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   return Object.values(value as Record<string, unknown>).every(isAnswerValue);
 }

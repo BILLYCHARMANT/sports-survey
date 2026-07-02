@@ -3,6 +3,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { parseFormSections } from "@/lib/types";
 import type { SubmissionAnswers } from "@/lib/api-types";
+import { ApplicationDetailActions } from "@/components/admin/ApplicationDetailActions";
 import { ArrowLeft } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -39,13 +40,19 @@ export default async function ApplicationDetailPage({
         Back to Applications
       </Link>
 
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold">{submission.form.title}</h1>
-        <p className="text-muted">
-          Submitted {submission.submittedAt.toLocaleString()}
-          {submission.questionnaireNo &&
-            ` · Questionnaire #${submission.questionnaireNo}`}
-        </p>
+      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-bold">{submission.form.title}</h1>
+          <p className="text-muted">
+            Submitted {submission.submittedAt.toLocaleString()}
+            {submission.questionnaireNo &&
+              ` · Questionnaire #${submission.questionnaireNo}`}
+          </p>
+        </div>
+        <ApplicationDetailActions
+          id={submission.id}
+          formTitle={submission.form.title}
+        />
       </div>
 
       <div className="space-y-6">

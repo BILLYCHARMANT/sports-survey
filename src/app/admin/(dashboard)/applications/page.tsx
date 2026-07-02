@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { Eye } from "lucide-react";
+import { ApplicationRowActions } from "@/components/admin/ApplicationRowActions";
 
 export const dynamic = "force-dynamic";
 
@@ -68,13 +67,10 @@ export default async function ApplicationsPage() {
                       {sub.submittedAt.toLocaleString()}
                     </td>
                     <td className="px-6 py-4">
-                      <Link
-                        href={`/admin/applications/${sub.id}`}
-                        className="inline-flex items-center gap-1 text-primary hover:underline"
-                      >
-                        <Eye className="h-4 w-4" />
-                        View
-                      </Link>
+                      <ApplicationRowActions
+                        id={sub.id}
+                        formTitle={sub.form.title}
+                      />
                     </td>
                   </tr>
                 ))

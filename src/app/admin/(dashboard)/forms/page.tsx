@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { Plus } from "lucide-react";
 import { prisma } from "@/lib/prisma";
-import { Plus, Pencil } from "lucide-react";
+import { FormRowActions } from "@/components/admin/FormRowActions";
 
 export const dynamic = "force-dynamic";
 
@@ -66,13 +67,10 @@ export default async function FormsPage() {
                   {form._count.submissions} submissions · /surveys/{form.slug}
                 </p>
               </div>
-              <Link
-                href={`/admin/forms/${form.id}/edit`}
-                className="btn-secondary !py-2 !text-sm"
-              >
-                <Pencil className="h-4 w-4" />
-                Edit
-              </Link>
+              <FormRowActions
+                formId={form.id}
+                formTitle={form.title}
+              />
             </div>
           ))
         )}
