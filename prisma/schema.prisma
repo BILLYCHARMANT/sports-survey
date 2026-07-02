@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  ENUMERATOR
+  VIEWER
+}
+
+enum FormStatus {
+  DRAFT
+  ACTIVE
+  CLOSED
+}
+
+enum SubmissionStatus {
+  DRAFT
+  SUBMITTED
+  REVIEWED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      Role     @default(ENUMERATOR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SurveyForm {
+  id             String             @id @default(cuid())
+  title          String
+  slug           String             @unique
+  description    String?
+  intro          String?
+  targetAudience String?
+  status         FormStatus         @default(DRAFT)
+  sections       Json
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  submissions    SurveySubmission[]
+}
+
+model SurveySubmission {
+  id              String           @id @default(cuid())
+  formId          String
+  form            SurveyForm       @relation(fields: [formId], references: [id], onDelete: Cascade)
+  questionnaireNo String?
+  interviewer     String?
+  respondentType  String?
+  answers         Json
+  status          SubmissionStatus @default(SUBMITTED)
+  submittedAt     DateTime         @default(now())
+  submittedBy     String?
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String
+  createdAt DateTime @default(now())
+  read      Boolean  @default(false)
+}
