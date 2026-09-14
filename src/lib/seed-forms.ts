@@ -1305,4 +1305,546 @@ export const SEED_FORMS: SurveyFormData[] = [
       },
     ],
   },
+  {
+    title: "Graduate Questionnaire",
+    slug: "graduate-questionnaire",
+    description:
+      "Impact assessment for Ambassadors Group Football Academy Program graduates covering football skills, academics, personal development, and career outcomes.",
+    intro:
+      "Dear Graduate, we are conducting this questionnaire to understand the impact of the Ambassadors Group Football Academy Program on graduates' football skills, academic performance, personal development, career opportunities, and overall well-being. Your experience as a graduate is very important in helping us evaluate the achievements of the program and identify areas for improvement. Your responses will be treated confidentially and used only for program assessment and development. Participation is voluntary. Please answer the questions honestly based on your experience.",
+    targetAudience: "Graduates",
+    sections: [
+      {
+        id: "section-a",
+        title: "Section A: General Information",
+        questions: [
+          {
+            id: "gender",
+            type: "radio",
+            label: "Gender",
+            options: ["Male", "Female", "Prefer not to say"],
+            required: true,
+          },
+          {
+            id: "age",
+            type: "number",
+            label: "Age",
+            required: true,
+          },
+          {
+            id: "year_joined",
+            type: "text",
+            label: "Year you joined the program",
+            required: true,
+          },
+          {
+            id: "year_completed",
+            type: "text",
+            label: "Year you completed the program",
+            required: true,
+          },
+          {
+            id: "school_institution",
+            type: "text",
+            label: "School/Institution attended during the program",
+            required: true,
+          },
+          {
+            id: "current_status",
+            type: "radio",
+            label: "Current status",
+            options: [
+              "Student",
+              "Employed",
+              "Self-employed",
+              "Football player",
+              "Football coach",
+              "Looking for employment",
+              "Other",
+            ],
+            required: true,
+          },
+          {
+            id: "current_status_other",
+            type: "text",
+            label: "If Other, please specify",
+          },
+        ],
+      },
+      {
+        id: "section-b",
+        title: "Section B: Football Skills and Development",
+        questions: [
+          {
+            id: "football_skills",
+            type: "likert",
+            label: "Please rate the following statements.",
+            statements: [
+              "The program improved my technical football skills.",
+              "The program improved my tactical understanding of football.",
+              "The program improved my physical fitness and conditioning.",
+              "The program improved my ability to work as part of a team.",
+              "The program increased my confidence as a football player.",
+              "The program helped me understand discipline in sport.",
+              "I became more motivated to continue developing my football career.",
+            ],
+            options: LIKERT_OPTIONS,
+            required: true,
+          },
+          {
+            id: "skills_improved_most",
+            type: "textarea",
+            label:
+              "Which football skills improved the most because of the program?",
+            required: true,
+          },
+          {
+            id: "competitive_opportunities",
+            type: "yesno",
+            label:
+              "Did participation in the program provide you with opportunities to play competitive football?",
+            required: true,
+          },
+          {
+            id: "competitive_opportunities_explain",
+            type: "textarea",
+            label: "If yes, please explain",
+          },
+        ],
+      },
+      {
+        id: "section-c",
+        title: "Section C: Academic Development",
+        questions: [
+          {
+            id: "academic_development",
+            type: "likert",
+            label: "Please rate the following statements.",
+            statements: [
+              "The program helped me improve my academic discipline.",
+              "The program encouraged me to balance football and education.",
+              "My participation in the program positively influenced my school attendance.",
+              "My participation in the program positively influenced my academic performance.",
+            ],
+            options: LIKERT_OPTIONS,
+            required: true,
+          },
+          {
+            id: "academic_benefits",
+            type: "textarea",
+            label:
+              "What academic benefits did you gain from participating in the program?",
+            required: true,
+          },
+        ],
+      },
+      {
+        id: "section-d",
+        title: "Section D: Personal Development",
+        questions: [
+          {
+            id: "personal_development",
+            type: "likert",
+            label: "Please rate the following.",
+            statements: [
+              "I developed greater self-confidence.",
+              "I improved my communication skills.",
+              "I developed leadership skills.",
+              "I learned how to manage my time effectively.",
+              "I developed greater discipline and responsibility.",
+              "I learned how to respect others and work with different people.",
+              "The program helped me set goals for my future.",
+            ],
+            options: LIKERT_OPTIONS,
+            required: true,
+          },
+        ],
+      },
+      {
+        id: "section-e",
+        title: "Section E: Spiritual Life",
+        questions: [
+          {
+            id: "spiritual_life",
+            type: "likert",
+            label:
+              "Please rate the following statements about spiritual life.",
+            statements: [
+              "The program encouraged me to grow in my faith and spiritual life.",
+              "The program helped me develop a stronger relationship with God.",
+              "The program encouraged me to pray and reflect on my life and purpose.",
+              "The program helped me understand the importance of faith when facing challenges and difficulties.",
+              "The program encouraged me to live according to positive spiritual and moral values.",
+            ],
+            options: LIKERT_OPTIONS,
+            required: true,
+          },
+        ],
+      },
+      {
+        id: "section-f",
+        title: "Section F: Relationship with Parents and Guardians",
+        questions: [
+          {
+            id: "parent_relationship",
+            type: "likert",
+            label: "Please rate the following statements.",
+            statements: [
+              "The program helped me develop a better relationship with my parents or guardians.",
+              "Since joining the program, I communicate more openly with my parents or guardians.",
+              "The program taught me to respect and appreciate my parents or guardians more.",
+              "The program helped me become more responsible toward my family.",
+              "My parents or guardians became more supportive of my education and football development.",
+              "The program helped me learn how to handle disagreements with my parents or guardians in a respectful way.",
+              "I became more willing to listen to advice and guidance from my parents or guardians.",
+              "My parents or guardians have noticed positive changes in my behavior since participating in the program.",
+              "The program encouraged me to contribute positively to my family and household.",
+              "My relationship with my parents or guardians has improved as a result of my participation in the program.",
+            ],
+            options: LIKERT_OPTIONS,
+            required: true,
+          },
+          {
+            id: "school_fees_years",
+            type: "text",
+            label: "How many years does the Company pay school fees for you?",
+            required: true,
+          },
+          {
+            id: "sponsorship_future",
+            type: "textarea",
+            label:
+              "Does the sponsorship you get contribute toward your future?",
+            required: true,
+          },
+          {
+            id: "sponsorship_parents",
+            type: "textarea",
+            label:
+              "How does the sponsorship contribute positively to your parents?",
+            required: true,
+          },
+          {
+            id: "received_jesus",
+            type: "textarea",
+            label:
+              "Did you receive Jesus as your king and savior? If yes, explain",
+          },
+          {
+            id: "overall_impact",
+            type: "rating",
+            label:
+              "How would you rate the overall impact of the program on your life?",
+            options: RATING_OPTIONS,
+            required: true,
+          },
+          {
+            id: "most_valuable",
+            type: "textarea",
+            label: "What was the most valuable aspect of the program for you?",
+            required: true,
+          },
+          {
+            id: "challenges",
+            type: "textarea",
+            label:
+              "What challenges did you experience while participating in the program?",
+            required: true,
+          },
+          {
+            id: "improvements",
+            type: "textarea",
+            label:
+              "What should be improved in the program for future participants?",
+            required: true,
+          },
+          {
+            id: "would_recommend",
+            type: "radio",
+            label:
+              "Would you recommend the Ambassadors Group Football Academy Program to other young people?",
+            options: ["Yes", "No", "Maybe"],
+            required: true,
+          },
+          {
+            id: "recommend_why",
+            type: "textarea",
+            label: "Why?",
+            required: true,
+          },
+        ],
+      },
+      {
+        id: "section-h",
+        title: "Section H: Graduate Feedback",
+        questions: [
+          {
+            id: "memorable_experience",
+            type: "textarea",
+            label: "What is your most memorable experience from the program?",
+            required: true,
+          },
+          {
+            id: "life_changes",
+            type: "textarea",
+            label: "In what ways has the program changed your life?",
+            required: true,
+          },
+          {
+            id: "additional_support",
+            type: "textarea",
+            label:
+              "What additional support would you like to receive from Ambassadors Group as a graduate?",
+          },
+          {
+            id: "additional_comments",
+            type: "textarea",
+            label: "Please provide any additional comments or recommendations",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    title: "Questionnaire for Professional Players",
+    slug: "professional-players",
+    description:
+      "Assessment of the contribution of Ambassadors Academy to players' professional football careers.",
+    intro:
+      "The purpose of this questionnaire is to understand how the Ambassadors Football Academy contributed to the development and professional careers of players who have progressed to professional football. Please answer honestly based on your experience at the Academy.",
+    targetAudience: "Professional Players",
+    sections: [
+      {
+        id: "section-a",
+        title: "Background and Academy Experience",
+        questions: [
+          {
+            id: "time_at_academy",
+            type: "radio",
+            label: "How long did you spend at Ambassadors Academy?",
+            options: [
+              "Less than 1 year",
+              "1–2 years",
+              "3–4 years",
+              "More than 4 years",
+            ],
+            required: true,
+          },
+          {
+            id: "professional_preparation",
+            type: "radio",
+            label:
+              "To what extent did Ambassadors Academy prepare you for a professional football career?",
+            options: [
+              "Very much",
+              "Much",
+              "Moderately",
+              "Little",
+              "Not at all",
+            ],
+            required: true,
+          },
+          {
+            id: "technical_skills",
+            type: "textarea",
+            label:
+              "How did the Academy contribute to improving your technical football skills?",
+            required: true,
+          },
+          {
+            id: "tactical_understanding",
+            type: "textarea",
+            label:
+              "How did the Academy contribute to improving your tactical understanding and decision-making in football?",
+            required: true,
+          },
+          {
+            id: "adapt_to_professional",
+            type: "radio",
+            label:
+              "Did the training and coaching at Ambassadors Academy help you adapt to the demands of professional football?",
+            options: LIKERT_OPTIONS,
+            required: true,
+          },
+          {
+            id: "physical_fitness",
+            type: "textarea",
+            label:
+              "How did the Academy contribute to your physical fitness and preparation for professional football?",
+            required: true,
+          },
+          {
+            id: "soft_skills",
+            type: "radio",
+            label:
+              "Besides football skills, did the Academy help you develop discipline, confidence, teamwork, leadership, and responsibility?",
+            options: LIKERT_OPTIONS,
+            required: true,
+          },
+          {
+            id: "education_personal",
+            type: "textarea",
+            label:
+              "How did the Academy support your education and personal development while pursuing football?",
+            required: true,
+          },
+          {
+            id: "most_important_lesson",
+            type: "textarea",
+            label:
+              "What is the most important thing you learned at Ambassadors Academy that has helped you in your professional career?",
+            required: true,
+          },
+          {
+            id: "recommendations",
+            type: "textarea",
+            label:
+              "What recommendations would you give to Ambassadors Academy to better prepare young players for professional football?",
+            required: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    title: "FERWAFA Evaluation Questionnaire",
+    slug: "ferwafa-evaluation",
+    description:
+      "FERWAFA assessment of the contribution of Ambassadors Football Academy to football development in Rwanda.",
+    intro:
+      "The purpose of this questionnaire is to obtain FERWAFA's assessment of the contribution of Ambassadors Football Academy to football development in Rwanda. The information collected will be used to evaluate the Academy's impact and identify areas for improvement. Please tick the most appropriate response. For open-ended questions, provide brief comments where applicable.",
+    targetAudience: "FERWAFA",
+    sections: [
+      {
+        id: "section-a",
+        title: "Section A: General Information",
+        questions: [
+          {
+            id: "position_department",
+            type: "text",
+            label: "Position/Department at FERWAFA",
+            required: true,
+          },
+          {
+            id: "familiarity",
+            type: "radio",
+            label:
+              "How familiar are you with the activities of Ambassadors Football Academy?",
+            options: [
+              "Very familiar",
+              "Familiar",
+              "Somewhat familiar",
+              "Not familiar",
+            ],
+            required: true,
+          },
+        ],
+      },
+      {
+        id: "section-b",
+        title: "Section B: Evaluation of the Academy",
+        questions: [
+          {
+            id: "academy_evaluation",
+            type: "likert",
+            label: "Please rate the following statements.",
+            statements: [
+              "Ambassadors Academy makes a significant contribution to youth football development in Rwanda.",
+              "The Academy contributes effectively to the development of players' technical skills.",
+              "The Academy improves players' tactical understanding of football.",
+              "The Academy contributes to the identification and development of young football talent.",
+              "The quality of coaching provided by the Academy meets modern football development standards.",
+              "The Academy contributes to improving the knowledge and skills of football coaches.",
+              "The Academy successfully combines football training with education.",
+              "The Academy contributes positively to players' discipline and character development.",
+              "The Academy develops players' leadership, teamwork, and communication skills.",
+              "The Academy contributes to the well-being and personal development of young players.",
+              "The Academy contributes to strengthening the pathway from grassroots to higher-level football in Rwanda.",
+              "The Academy's activities are aligned with Rwanda's football development priorities.",
+            ],
+            options: LIKERT_OPTIONS,
+            required: true,
+          },
+        ],
+      },
+      {
+        id: "section-c",
+        title: "Section C: Partnership and Impact",
+        questions: [
+          {
+            id: "cooperation_rating",
+            type: "radio",
+            label:
+              "How would you rate the cooperation between FERWAFA and Ambassadors Academy?",
+            options: ["Excellent", "Very Good", "Good", "Fair", "Poor"],
+            required: true,
+          },
+          {
+            id: "greatest_contribution_areas",
+            type: "checkbox",
+            label:
+              "In which areas has Ambassadors Academy made the greatest contribution? (Select all that apply)",
+            options: [
+              "Youth player development",
+              "Talent identification",
+              "Coach development",
+              "Grassroots football",
+              "School football",
+              "Girls' and women's football",
+              "Player education",
+              "Community development",
+              "Other",
+            ],
+            required: true,
+          },
+          {
+            id: "greatest_contribution_other",
+            type: "text",
+            label: "If Other, please specify",
+          },
+          {
+            id: "player_progression",
+            type: "radio",
+            label:
+              "Have you observed players from Ambassadors Academy progressing to higher levels of football?",
+            options: ["Yes", "No", "Not sure"],
+            required: true,
+          },
+          {
+            id: "player_progression_example",
+            type: "textarea",
+            label: "If yes, please provide an example",
+          },
+        ],
+      },
+      {
+        id: "section-d",
+        title: "Section D: Overall Assessment",
+        questions: [
+          {
+            id: "overall_contribution",
+            type: "radio",
+            label:
+              "Overall, how would you rate the contribution of Ambassadors Academy to football development in Rwanda?",
+            options: ["Excellent", "Very Good", "Good", "Fair", "Poor"],
+            required: true,
+          },
+          {
+            id: "improvement_areas",
+            type: "textarea",
+            label:
+              "What are the main areas where Ambassadors Academy should improve or strengthen its program?",
+            required: true,
+          },
+          {
+            id: "recommendations",
+            type: "textarea",
+            label:
+              "What recommendations would you give to FERWAFA and Ambassadors Academy to increase the Academy's contribution to football development in Rwanda?",
+            required: true,
+          },
+        ],
+      },
+    ],
+  },
 ];

@@ -1,5 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { ApplicationRowActions } from "@/components/admin/ApplicationRowActions";
+import Link from "next/link";
+import { Download } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -23,11 +25,21 @@ export default async function ApplicationsPage() {
 
   return (
     <div>
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold">Applications</h1>
-        <p className="text-muted">
-          All survey submissions ({submissions.length} total)
-        </p>
+      <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-bold">Applications</h1>
+          <p className="text-muted">
+            All survey submissions ({submissions.length} total)
+          </p>
+        </div>
+
+        <Link
+          href="/admin/applications/export"
+          className="btn-secondary inline-flex items-center gap-2"
+        >
+          <Download className="h-4 w-4" />
+          Export to Excel
+        </Link>
       </div>
 
       <div className="card overflow-hidden !p-0">
